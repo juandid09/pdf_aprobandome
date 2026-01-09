@@ -1,0 +1,41 @@
+{
+  "name": "octagono-report-pdf",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && npm run copy-static-files",
+    "copy-static-files": "copyfiles -u 1 src/static-files/**/* dist",
+    "static-watch": "onchange 'src/static-files/**/*' -- npm run copy-static-files",
+    "build:watch": "npm run copy-static-files && tsc -w",
+    "offline": "serverless offline",
+    "dev": "concurrently \"npm run build:watch\" \"npm run static-watch\" \"npm run offline\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@serverless/typescript": "^3.38.0",
+    "@types/aws-lambda": "^8.10.145",
+    "@types/mustache": "^4.2.5",
+    "@types/node": "^22.9.0",
+    "concurrently": "^9.1.0",
+    "copyfiles": "^2.4.1",
+    "nodemon": "^3.1.7",
+    "onchange": "^7.1.0",
+    "serverless": "^3.17.0",
+    "serverless-offline": "^8.8.1",
+    "serverless-offline-lambda": "^1.0.6",
+    "serverless-plugin-typescript": "^2.1.5",
+    "serverless-webpack": "^5.15.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.3"
+  },
+  "dependencies": {
+    "@types/uuid": "^10.0.0",
+    "aws-lambda-router": "^0.11.0",
+    "axios": "^1.7.7",
+    "mustache": "^4.2.0",
+    "uuid": "^11.0.2"
+  }
+}
